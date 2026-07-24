@@ -1,0 +1,11 @@
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  background: linear-gradient(90deg, var(--c-gold), var(--c-gold-bright));
+  transform-origin: 0% 50%;
+  z-index: 300;
+  box-shadow: 0 0 12px rgba(179, 121, 74, 0.6);
+}

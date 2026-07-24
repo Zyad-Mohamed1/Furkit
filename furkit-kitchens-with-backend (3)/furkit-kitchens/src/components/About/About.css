@@ -1,0 +1,216 @@
+.about__grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1fr;
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: center;
+}
+
+.about__visual {
+  position: relative;
+}
+
+.about__frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--r-card);
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(65% 60% at 50% 42%, rgba(251, 247, 241, 0.05), transparent 70%),
+    linear-gradient(155deg, var(--c-graphite-2) 0%, var(--c-graphite) 55%, var(--c-black-deep) 100%);
+  overflow: hidden;
+  will-change: transform;
+  transition: transform 0.4s var(--ease-lux);
+}
+
+/* ---------- rotating joinery rings ---------- */
+
+.about__ring {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  border-radius: 50%;
+  border: 1px dashed var(--c-hairline-strong);
+  pointer-events: none;
+}
+
+.about__ring--out {
+  width: 78%;
+  aspect-ratio: 1;
+  border-color: rgba(179, 121, 74, 0.35);
+  animation: spin-cw 46s linear infinite;
+  transition: animation-duration 0.4s ease;
+}
+
+.about__ring--in {
+  width: 62%;
+  aspect-ratio: 1;
+  border-color: var(--c-hairline-strong);
+  animation: spin-ccw 34s linear infinite;
+  transition: animation-duration 0.4s ease;
+}
+
+.about__frame:hover .about__ring--out { animation-duration: 12s; }
+.about__frame:hover .about__ring--in { animation-duration: 8s; }
+
+@keyframes spin-cw {
+  to { transform: rotate(360deg); }
+}
+@keyframes spin-ccw {
+  to { transform: rotate(-360deg); }
+}
+
+/* ---------- corner brackets, framed-plaque feel ---------- */
+
+.about__corner {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--c-gold);
+  opacity: 0.55;
+}
+.about__corner--tl { top: 16px; left: 16px; border-width: 1px 0 0 1px; }
+.about__corner--tr { top: 16px; right: 16px; border-width: 1px 1px 0 0; }
+.about__corner--bl { bottom: 16px; left: 16px; border-width: 0 0 1px 1px; }
+.about__corner--br { bottom: 16px; right: 16px; border-width: 0 1px 1px 0; }
+
+/* ---------- the medallion holding the logo ---------- */
+/* three nested layers so entrance, cursor-tilt and continuous motion
+   never fight over the same transform:
+   .about__medallion-pop   -> one-time scale/rotate entrance
+   .about__medallion-tilt  -> cursor-follow 3D tilt (plain DOM transform)
+   .about__medallion       -> infinite bob + periodic 360° flip + hover */
+
+.about__medallion-pop {
+  width: 46%;
+  aspect-ratio: 1;
+}
+
+.about__medallion-tilt {
+  width: 100%;
+  height: 100%;
+  perspective: 1000px;
+}
+
+.about__medallion {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--c-espresso);
+  box-shadow:
+    0 24px 55px rgba(10, 6, 3, 0.45),
+    0 0 0 1px rgba(179, 121, 74, 0.3),
+    0 0 42px rgba(179, 121, 74, 0.16);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  animation: medallion-glow 4s ease-in-out infinite;
+  cursor: pointer;
+}
+
+@keyframes medallion-glow {
+  0%, 100% {
+    box-shadow:
+      0 24px 55px rgba(10, 6, 3, 0.45),
+      0 0 0 1px rgba(179, 121, 74, 0.3),
+      0 0 42px rgba(179, 121, 74, 0.16);
+  }
+  50% {
+    box-shadow:
+      0 24px 55px rgba(10, 6, 3, 0.45),
+      0 0 0 1px rgba(219, 163, 108, 0.5),
+      0 0 64px rgba(219, 163, 108, 0.32);
+  }
+}
+
+.about__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  backface-visibility: hidden;
+}
+
+/* light sheen that glints across the medallion every few seconds */
+.about__sheen {
+  position: absolute;
+  inset: -60% -20%;
+  background: linear-gradient(
+    115deg,
+    transparent 40%,
+    rgba(255, 255, 255, 0.55) 48%,
+    rgba(255, 255, 255, 0.55) 52%,
+    transparent 60%
+  );
+  transform: translateX(-120%) rotate(8deg);
+  animation: sheen-sweep 5.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes sheen-sweep {
+  0%   { transform: translateX(-120%) rotate(8deg); }
+  18%  { transform: translateX(120%) rotate(8deg); }
+  100% { transform: translateX(120%) rotate(8deg); }
+}
+
+.about__caption {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--f-body);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--c-white-faint);
+}
+
+.about__copy .section-title { margin-top: 0.5rem; }
+.about__copy .section-title em { color: var(--c-gold); font-style: italic; }
+
+.about__lede {
+  margin-top: 1.5rem;
+  font-family: var(--f-display);
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--c-white-soft);
+  max-width: 42ch;
+}
+
+.about__body {
+  margin-top: 1.3rem;
+  max-width: 48ch;
+  color: var(--c-white-soft);
+}
+
+.about__stats {
+  margin-top: 2.6rem;
+  display: flex;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  flex-wrap: wrap;
+}
+
+.about__stat { display: flex; flex-direction: column; gap: 0.3rem; }
+.about__stat strong {
+  font-family: var(--f-display);
+  font-size: 1.8rem;
+  color: var(--c-gold-bright);
+}
+.about__stat span {
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+  color: var(--c-white-faint);
+}
+
+@media (max-width: 860px) {
+  .about__grid { grid-template-columns: 1fr; }
+  .about__visual { max-width: 420px; margin-inline: auto; margin-bottom: 3rem; }
+  .about__float-card { right: 4%; bottom: -8%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about__ring, .about__sheen, .about__medallion { animation: none; }
+}

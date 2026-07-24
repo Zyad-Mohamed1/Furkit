@@ -1,0 +1,105 @@
+/* Wrapper no longer drives layout — WhatsApp and Call are each pinned
+   to the viewport independently (right vs. left) so they read as two
+   distinct actions rather than one stacked cluster. */
+.floating-actions {
+  display: contents;
+}
+
+.floating-whatsapp,
+.floating-call {
+  position: fixed;
+  bottom: clamp(0.5rem, 1vw, 1rem);
+  z-index: 150;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--c-black-deep);
+  box-shadow: var(--shadow-soft);
+  transition: transform var(--dur-m) var(--ease-lux), box-shadow var(--dur-m) var(--ease-lux),
+    border-color var(--dur-m) var(--ease-lux), background var(--dur-m) var(--ease-lux);
+}
+
+/* WhatsApp — the primary action, sized up so it reads clearly at a glance */
+.floating-whatsapp {
+  right: clamp(0.1rem, 0.1vw, 0rem);
+  width: 72px;
+  height: 72px;
+  border: 1px solid var(--c-hairline-strong);
+}
+.floating-whatsapp svg {
+  width: 38px;
+  height: 38px;
+}
+.floating-whatsapp:hover {
+  transform: translateY(-3px);
+  border-color: var(--c-gold);
+  box-shadow: 0 20px 45px rgba(179, 121, 74, 0.28);
+}
+
+.floating-whatsapp::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid var(--c-gold);
+  opacity: 0.55;
+  animation: whatsapp-pulse 2.6s var(--ease-lux) infinite;
+}
+
+@keyframes whatsapp-pulse {
+  0% { transform: scale(0.92); opacity: 0.55; }
+  70% { transform: scale(1.24); opacity: 0; }
+  100% { transform: scale(1.24); opacity: 0; }
+}
+
+/* Call — a secondary companion action, gold-lined so it pairs with
+   WhatsApp without competing with its brand green */
+.floating-call {
+  left: clamp(0.5rem, 0.1vw, 0rem);
+  width: 80px;
+  height: 80px;
+  border: 1px solid var(--c-gold-soft);
+  color: var(--c-gold-bright);
+}
+.floating-call svg {
+  width: 24px;
+  height: 24px;
+}
+.floating-call:hover {
+  transform: translateY(-3px);
+  background: var(--c-gold-soft);
+  border-color: var(--c-gold-bright);
+  box-shadow: 0 20px 45px rgba(179, 121, 74, 0.28);
+}
+.floating-call::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid var(--c-gold);
+  opacity: 0.55;
+  animation: whatsapp-pulse 2.6s var(--ease-lux) infinite;
+}
+
+@media (max-width: 640px) {
+  .floating-whatsapp {
+    width: 60px;
+    height: 60px;
+  }
+  .floating-whatsapp svg {
+    width: 30px;
+    height: 30px;
+  }
+  .floating-call {
+    width: 60px;
+    height: 60px;
+  }
+  .floating-call svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-whatsapp::before { animation: none; }
+}

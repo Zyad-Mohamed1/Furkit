@@ -1,0 +1,53 @@
+:root {
+  /* Core palette — drawn from the Furkit logo's espresso-brown mark */
+  --c-primary: #15100a;      /* near-black, warmed with the logo's brown undertone */
+  --c-secondary: #f6f1e8;    /* warm ivory */
+  --c-gold: #b3794a;         /* signature accent — lightened tint of the logo espresso */
+  --c-text: #fbf7f1;
+
+  /* Derived tones for depth — kept within the same family, never a new hue */
+  --c-black-deep: #0d0906;
+  --c-graphite: #211a11;
+  --c-graphite-2: #2b2116;
+  --c-hairline: rgba(251, 247, 241, 0.1);
+  --c-hairline-strong: rgba(251, 247, 241, 0.18);
+  --c-gold-soft: rgba(179, 121, 74, 0.14);
+  --c-gold-bright: #dba36c;
+  --c-ink: #1c130b;          /* text on light sections */
+  --c-ink-soft: rgba(28, 19, 11, 0.62);
+  --c-white-soft: rgba(251, 247, 241, 0.7);
+  --c-white-faint: rgba(251, 247, 241, 0.42);
+
+  /* Exact brand marks — straight from the logo, for high-emphasis moments */
+  --c-espresso: #492310;
+  --c-espresso-deep: #2b1409;
+  --c-espresso-soft: rgba(73, 35, 16, 0.16);
+
+  /* Type */
+  --f-display: "Playfair Display", "Times New Roman", serif;
+  --f-body: "Poppins", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Type scale — fluid */
+  --fs-hero: clamp(2.75rem, 6vw + 1rem, 6.5rem);
+  --fs-h1: clamp(2.25rem, 3.6vw + 1rem, 4rem);
+  --fs-h2: clamp(1.75rem, 2.4vw + 1rem, 2.75rem);
+  --fs-h3: clamp(1.25rem, 1.2vw + 1rem, 1.6rem);
+  --fs-body: clamp(0.95rem, 0.3vw + 0.85rem, 1.05rem);
+  --fs-eyebrow: 0.78rem;
+
+  /* Spacing */
+  --sp-section: clamp(5rem, 9vw, 9rem);
+  --sp-gutter: clamp(1.5rem, 5vw, 6vw);
+  --container-max: 1320px;
+
+  /* Motion */
+  --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-m: 0.6s;
+  --dur-l: 1s;
+
+  /* Radius / shadow */
+  --r-card: 4px;
+  --r-pill: 999px;
+  --shadow-soft: 0 20px 60px rgba(10, 6, 3, 0.4);
+  --shadow-gold: 0 20px 45px rgba(179, 121, 74, 0.24);
+}
